@@ -1,0 +1,671 @@
+.debugInspector {
+  container: inspector / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 420px;
+  max-height: 70vh;
+}
+
+.debugInspector > .debugTabs[role=tablist] {
+  flex: none;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.debugInspectorBody {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.debugTab {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 16px;
+}
+
+.debugSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.debugEyebrow {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.debugMuted {
+  color: var(--text-muted);
+}
+
+.debugError {
+  color: var(--text-feedback-critical);
+}
+
+.debugCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 240px;
+  text-align: center;
+}
+
+.debugEmpty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.debugSource {
+  margin-top: 4px;
+}
+
+.debugCode, .debugJson, .debugFactValue, .debugStatValue {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.debugCode {
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+  color: var(--text-default);
+  background: var(--background-code);
+  border-radius: var(--radius-xs);
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.debugCreated {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text-strong);
+}
+
+.debugIdRow,
+.debugFactCopy,
+.debugRawHeader,
+.debugFlagHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.debugRawHeader {
+  justify-content: space-between;
+}
+
+.debugStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 1fr);
+  gap: 8px;
+}
+
+.debugStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-subtle);
+}
+
+.debugStatLabel {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+}
+
+.debugStatValue {
+  font-family: var(--font-code);
+  font-size: 1rem;
+  color: var(--text-strong);
+}
+
+.debugFacts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 6px;
+  margin: 0;
+}
+
+.debugFact {
+  display: contents;
+}
+
+.debugFactLabel {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.debugFactValue {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-default);
+  min-width: 0;
+}
+
+.debugLink {
+  color: var(--text-link);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.debugLink:hover {
+  text-decoration: underline;
+}
+
+.debugTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  color: var(--text-default);
+}
+
+.debugTable th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  padding: 4px 8px 4px 0;
+}
+
+.debugTable td {
+  padding: 6px 8px 6px 0;
+  vertical-align: top;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.debugPath {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  color: var(--text-code-property);
+  white-space: nowrap;
+}
+
+@container inspector (min-width: 521px) {
+  .debugSteps td:last-child {
+    white-space: nowrap;
+  }
+}
+
+@container inspector (max-width: 520px) {
+  .debugInspector > .debugTabs[role=tablist] {
+    column-gap: 14px;
+  }
+
+  .debugTabs [role=tab] {
+    padding-bottom: 8px;
+    font-size: 0.875rem;
+    line-height: 18px;
+  }
+
+  .debugStat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .debugStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .debugStat {
+    padding-inline: 8px;
+  }
+
+  .debugInspector .debugPath, .debugInspector .debugPermTable td:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .debugInspector .debugStepLabel {
+    min-width: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .debugSteps thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .debugSteps td:last-child::before {
+    content: "Result ";
+    color: var(--text-muted);
+  }
+
+  .debugInspector .debugPerm {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .debugIds tr, .debugHidden tr, .debugSteps tbody tr, .debugPermFields tr, .debugPermTable tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 4px 8px;
+    border-top: 1px solid var(--border-subtle);
+    padding-block: 8px;
+  }
+
+  .debugSteps tbody tr, .debugPermFields tr, .debugPermTable tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .debugPermTable td:empty {
+    display: none;
+  }
+
+  .debugInspector .debugTable td {
+    padding: 0;
+    border: 0;
+  }
+
+  .debugIds td:nth-child(2), .debugHidden td:last-child {
+    grid-area: 2 / 1 / 3 / -1;
+    min-width: 0;
+  }
+}
+
+.debugTag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-xs);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-default);
+  background: var(--background-mod-normal);
+  white-space: nowrap;
+}
+
+.debugTagMuted {
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border-normal);
+}
+
+.debugTagPositive {
+  color: var(--text-feedback-positive);
+}
+
+.debugTagCritical {
+  color: var(--text-feedback-critical);
+}
+
+.debugBadges,
+.debugNames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.debugFlagValue {
+  margin-left: auto;
+}
+
+.debugFlagList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.debugFlag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-default);
+}
+
+.debugBit {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-width: 56px;
+}
+
+.debugFlagName {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+}
+
+.debugFlagLabel {
+  color: var(--text-muted);
+}
+
+.debugFlagUnknown {
+  color: var(--text-feedback-warning);
+}
+
+.debugPerm {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  line-height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-xs);
+  background: var(--background-mod-subtle);
+  color: var(--text-default);
+}
+
+.debugPerm-granted {
+  color: var(--text-feedback-positive);
+}
+
+.debugPerm-removed {
+  color: var(--text-feedback-critical);
+  text-decoration: line-through;
+}
+
+.debugStepLabel {
+  color: var(--text-strong);
+  min-width: 160px;
+}
+
+.debugStepBits {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+}
+
+.debugPermTable td:first-child {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.debugDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.debugRowAllowed .debugDot {
+  background: var(--icon-status-online);
+}
+
+.debugRowDenied .debugDot {
+  background: var(--icon-status-offline);
+}
+
+.debugRowDenied td:first-child {
+  color: var(--text-muted);
+}
+
+.debugHidden .debugMuted {
+  white-space: nowrap;
+}
+
+.debugHiddenValue {
+  min-width: 0;
+  width: 100%;
+}
+
+.debugJson {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--text-code);
+  background: var(--background-code);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  overflow-x: auto;
+}
+
+.debugHidden .debugJson {
+  padding: 2px 8px;
+}
+
+.debugJsonLine {
+  padding-left: 16px;
+  white-space: pre;
+}
+
+.debugJsonChildren {
+  padding-left: 16px;
+}
+
+.debugJsonNode > .debugJsonLine {
+  padding-left: 16px;
+}
+
+.debugJsonToggle {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: pre;
+  text-align: left;
+}
+
+.debugJsonToggle:hover .debugJsonChevron {
+  color: var(--interactive-icon-hover);
+}
+
+.debugJsonChevron {
+  flex: 0 0 auto;
+  width: 14px;
+  margin-right: 2px;
+  color: var(--interactive-icon-default);
+}
+
+.debugJsonKey {
+  color: var(--text-code-property);
+}
+
+.debugJsonString {
+  color: var(--text-code-string);
+}
+
+.debugJsonId {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.debugJsonNumber {
+  color: var(--text-code-number);
+}
+
+.debugJsonBoolean,
+.debugJsonNull {
+  color: var(--text-code-keyword);
+}
+
+.debugJsonPunct {
+  color: var(--text-code);
+}
+
+.debugJsonSummary {
+  margin: 0 4px;
+  color: var(--text-code-comment);
+  font-style: italic;
+}
+
+.debugNoticeAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--background-mod-subtle);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color .1s ease;
+}
+
+.debugNoticeAction:hover,
+.debugNoticeAction:active {
+  background: var(--background-mod-normal);
+}
+
+.debugNoticeAction:focus-visible {
+  box-shadow: 0 0 0 4px var(--focus-primary, #00b0f4);
+  outline: none;
+}
+
+.debugIdChip {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--background-mod-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  line-height: 16px;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.debugIdChip:hover {
+  color: var(--text-default);
+  background: var(--background-mod-normal);
+}
+
+.debugProfile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.debugProfileRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.debugProfileLabel {
+  color: var(--text-strong);
+}
+
+.debugProfileValue {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-default);
+}
+
+.debugSettings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.debugLogToolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.debugLogToolbar > :first-child {
+  flex: 1 1 auto;
+}
+
+.debugLog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: var(--background-base-lower);
+  overflow: hidden;
+}
+
+.debugLogEntry {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32px;
+}
+
+.debugLogEnd {
+  height: 1px;
+}
+
+.debugLogEntry + .debugLogEntry {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.debugLogHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: var(--text-default);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.debugLogHead:hover {
+  background: var(--background-mod-subtle);
+}
+
+.debugLogTime {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.debugLogType {
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.debugLogSize {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.debugLogKind-request {
+  color: var(--text-feedback-info);
+}
+
+.debugLogKind-dispatch {
+  color: var(--text-feedback-positive);
+}
+
+.debugLogBody {
+  padding: 0 12px 12px;
+}
+.phone .debugIdChip { height: 24px; line-height: 24px; }
+.phone .debugLogHead { min-height: 40px; }
+.phone .debugLogToolbar { flex-wrap: wrap; }
+.phone .debugInspector > .debugTabs[role=tablist] { flex-wrap: nowrap; }

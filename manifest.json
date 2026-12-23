@@ -1,0 +1,96 @@
+{
+  "$schema": "https://wailscord.github.io/app/manifest.schema.json",
+  "api": 1,
+  "id": "debug",
+  "name": "Debug",
+  "version": "1.0.0",
+  "description": "Shows IDs, creation times, raw JSON, flags and permissions of messages, users, servers, channels and more.",
+  "author": "Wailscord",
+  "provides": [
+    "debug.inspect"
+  ],
+  "permissions": [
+    "discord.read",
+    "events"
+  ],
+  "settings": [
+    {
+      "key": "inline_ids",
+      "label": "Show IDs inline",
+      "description": "Shows the ID next to each message, and the user ID, creation date and flags in profiles.",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "capture_events",
+      "label": "Capture events",
+      "description": "Keeps up to 1000 events in memory, including message content. Logging out or turning capture off clears the log.",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "raw_json_default",
+      "label": "Open inspector on raw JSON",
+      "description": "Opens the inspector on the Raw JSON tab instead of Overview.",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "inspect_resource",
+      "title": "Inspect resource",
+      "description": "Decodes snowflakes and flags from hidden metadata. For messages pass the channel ID before the message ID. For attachments add the attachment ID third. For stage or application pass the channel ID followed by the current stage_instance_id or application_id from get_channel or list_channels. For members, roles, scheduled events and Soundboard sounds pass the server ID first. Other kinds take one ID.",
+      "class": "read",
+      "input": {
+        "type": "object",
+        "required": [
+          "kind",
+          "ids"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "kind of object",
+            "enum": [
+              "user",
+              "guild",
+              "channel",
+              "application",
+              "message",
+              "attachment",
+              "member",
+              "role",
+              "event",
+              "stage",
+              "sound",
+              "emoji",
+              "sticker"
+            ]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "IDs of the object"
+          }
+        }
+      },
+      "references": [
+        {
+          "argument": "ids",
+          "kindFrom": "kind"
+        }
+      ]
+    }
+  ],
+  "frontend": "dist/index.js",
+  "styles": [
+    "dist/index.css"
+  ],
+  "backend": {
+    "wasm": "backend.wasm"
+  }
+}
